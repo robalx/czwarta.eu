@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring wizyjny - czwarta.eu</title>
+<meta name="description" content="Kamery IP, NVR/VMS, protokoły obrazu, rejestrowanie i architektura systemów monitoringu wizyjnego.">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-open aria-label="Otwórz menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="./index.html"><span class="brand-domain">czwarta.eu</span><span class="brand-sub">/ Projekty i eksperymenty techniczne</span></a>
+  <span class="spacer"></span>
+  <div class="search" data-search><div class="search-field"><input type="text" class="search-input" placeholder="Szukaj…" aria-label="Szukaj"><kbd class="search-kbd">/</kbd></div><div class="search-results" role="listbox"></div></div>
+  <div class="topbar-actions"><button class="icon-btn" data-theme-toggle aria-label="Przełącz motyw"><span class="moon">◐</span><span class="sun">☀</span></button></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <nav class="nav-section">
+    <div class="nav-label">Obszary projektu</div>
+    <a class="nav-link" href="./index.html"><span>Strona główna</span></a>
+    <a class="nav-link" href="./linux-gnome.html"><span>Linux, GNOME i zdalny dostęp</span></a>
+    <a class="nav-link" href="./data-storage.html"><span>Kolektory i przetwarzanie danych</span></a>
+    <a class="nav-link" href="./panels-http.html"><span>Panele HTTP i wizualizacja</span></a>
+    <a class="nav-link" href="./protocols-api.html"><span>Protokoły, API i integracje</span></a>
+    <a class="nav-link" href="./ai-tools.html"><span>Automatyzacja i AI</span></a>
+    <a class="nav-link active" href="./monitoring.html"><span>Monitoring wizyjny</span></a>
+  </nav>
+  <div class="sidebar-foot">Polski projekt edukacyjny<br>Niezależny i niekomercyjny</div>
+</aside>
+<div class="sidebar-overlay" data-menu-close></div>
+<main class="main" id="main"><div class="main-inner"><div class="content" data-markdown-src="assets/txt/monitoring.md">
+  <div class="page-head">
+    <div class="page-eyebrow">Obszar 6 · wcześniejszy projekt</div>
+    <h1 class="page-title">Monitoring wizyjny</h1>
+    <p class="page-lead">Zachowany zbiór wcześniejszych materiałów o kamerach IP, strumieniach i rejestratorach.</p>
+  </div>
+  <div data-markdown-body aria-live="polite" aria-busy="true"></div>
+  <div data-markdown-staging hidden>
+<div class="feature-grid" data-markdown-component="monitoring-1">
+    <a class="feature" href="./oss.html"><h3>Open-source NVR/VMS</h3><p>ZoneMinder, Shinobi, Frigate i Motion/MotionEye.</p></a>
+    <a class="feature" href="./architecture.html"><h3>Architektura systemu DIY</h3><p>Pipeline od kamery i NVR po detekcję, powiadomienia i archiwum.</p></a>
+    <a class="feature" href="./protocols.html"><h3>Protokoły obrazu</h3><p>ONVIF, RTSP/RTP i metody dostarczania obrazu do przeglądarki.</p></a>
+    <a class="feature" href="./libraries.html"><h3>Biblioteki i środowiska programistyczne</h3><p>Python, Node.js, Go, kontenery i builder poleceń FFmpeg.</p></a>
+    <a class="feature" href="./integration.html"><h3>Integracje</h3><p>Home Assistant, Node-RED, MQTT i sprzętowa inferencja AI.</p></a>
+    <a class="feature" href="./resources.html"><h3>Źródła i dokumentacja</h3><p>Oficjalne specyfikacje, repozytoria i materiały producentów standardów.</p></a>
+  </div>
+<div class="terminal" data-markdown-component="monitoring-2">
+    <div class="terminal-bar"><span class="terminal-dot r"></span><span class="terminal-dot y"></span><span class="terminal-dot g"></span><span class="terminal-title">Przykładowa diagnostyka strumienia</span></div>
+    <pre><span class="prompt">$</span> ffprobe -rtsp_transport tcp -i rtsp://user:pass@192.168.1.10:554/stream1
+<span class="out">  Informacje o kodeku, rozdzielczości i liczbie klatek</span>
+<span class="prompt">$</span> ffmpeg -y -rtsp_transport tcp -i rtsp://user:pass@192.168.1.10:554/stream1 -frames:v 1 -q:v 2 snapshot.jpg
+<span class="ok">  Zapis pojedynczej klatki do snapshot.jpg</span>
+<span class="prompt">$</span> docker run -d --rm --device /dev/apex -e FRIGATE_RTSP_PASSWORD=pass frigate/frigate</pre>
+  </div>
+  </div>
+</div>
+<aside class="toc" data-toc><div class="toc-label">Na tej stronie</div><ul><li><a href="#materialy">Istniejące materiały</a></li><li><a href="#archiwum-quickstart">Archiwum i quickstart</a></li><li><a href="#zakres">Kontekst</a></li></ul></aside>
+</div></main>
+</div>
+<div data-footer-placeholder aria-busy="true"></div>
+<script src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Protokoły, API i integracje - czwarta.eu</title><meta name="description" content="Dokumentacja kontraktów danych, API, MQTT i integracji usług."><link rel="stylesheet" href="./assets/style.css"></head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-open aria-label="Otwórz menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="brand" href="./index.html"><span class="brand-domain">czwarta.eu</span><span class="brand-sub">/ Projekty i eksperymenty techniczne</span></a><span class="spacer"></span>
+  <div class="search" data-search><div class="search-field"><input type="text" class="search-input" placeholder="Szukaj projektów i materiałów…" aria-label="Szukaj"><kbd class="search-kbd">/</kbd></div><div class="search-results" role="listbox"></div></div>
+  <div class="topbar-actions"><button class="icon-btn" data-theme-toggle aria-label="Przełącz motyw"><span class="moon">◐</span><span class="sun">☀</span></button></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav class="nav-section"><div class="nav-label">Obszary projektu</div>
+<a class="nav-link" href="./index.html"><span>Strona główna</span></a><a class="nav-link" href="./linux-gnome.html"><span>Linux, GNOME i zdalny dostęp</span></a><a class="nav-link" href="./data-storage.html"><span>Kolektory i przetwarzanie danych</span></a><a class="nav-link" href="./panels-http.html"><span>Panele HTTP i wizualizacja</span></a><a class="nav-link active" href="./protocols-api.html"><span>Protokoły, API i integracje</span></a><a class="nav-link" href="./ai-tools.html"><span>Automatyzacja i AI</span></a><a class="nav-link" href="./monitoring.html"><span>Monitoring wizyjny</span></a></nav>
+<nav class="nav-section"><div class="nav-label">Zachowane materiały</div><a class="nav-link" href="./protocols.html"><span>Protokoły wideo (archiwum)</span></a><a class="nav-link" href="./integration.html"><span>Integracje i automatyzacja</span></a><a class="nav-link" href="./resources.html"><span>Zasoby i źródła</span></a></nav>
+<div class="sidebar-foot">Polski projekt edukacyjny<br>Niezależny i niekomercyjny</div></aside>
+<div class="sidebar-overlay" data-menu-close></div>
+<main class="main" id="main"><div class="main-inner"><div class="content" data-markdown-src="assets/txt/protocols-api.md">
+  <div class="page-head"><div class="page-eyebrow">Obszar 4</div><h1 class="page-title">Protokoły, API i integracje</h1><p class="page-lead">Łączenie usług i urządzeń przez czytelne kontrakty danych, API HTTP, komunikaty zdarzeniowe i adaptery.</p></div>
+  <div data-markdown-body aria-live="polite" aria-busy="true"></div>
+  <div data-markdown-staging hidden>
+<div class="feature-grid" data-markdown-component="protocols-api-1">
+<a class="feature" href="./data-storage.html#segmentacja"><h3>Kolektor i przetwarzanie</h3><p>Przykłady pobierania, normalizacji, zapisu i archiwizacji danych.</p></a>
+<a class="feature" href="./panels-http.html#status-http"><h3>HTTP i JSON</h3><p>Przykład odczytu statusu przez API oraz prezentacji odpowiedzi i błędów.</p></a>
+<a class="feature" href="./integration.html#node-red"><h3>Zdarzenia i automatyzacja</h3><p>Zachowany przykład przepływu zdarzeń przez Node-RED i MQTT.</p></a>
+</div>
+<div class="code-block" data-markdown-component="protocols-api-2"><div class="code-head"><span class="code-lang">json</span></div><pre><code>{
+  "schema_version": 1,
+  "source": "collector-01",
+  "type": "service.status",
+  "occurred_at": "2026-04-04T12:00:00Z",
+  "data": {
+    "state": "ok"
+  }
+}</code></pre></div>
+  </div>
+</div><aside class="toc" data-toc><div class="toc-label">Na tej stronie</div><ul><li><a href="#przeplyw">Przepływ danych</a></li><li><a href="#kontrakt">Kontrakt zdarzenia</a></li><li><a href="#materialy">Przykłady i archiwum</a></li></ul></aside></div></main>
+</div><div data-footer-placeholder aria-busy="true"></div><script src="./assets/app.js"></script>
+</body></html>

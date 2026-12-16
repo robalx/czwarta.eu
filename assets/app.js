@@ -52,14 +52,21 @@
   /* ----------------------------------------------------- active nav + year */
   (function markNav() {
     var here = location.pathname.split("/").pop() || "index.html";
+    var markedActive = false;
     document.querySelectorAll(".nav-link").forEach(function (a) {
       var href = a.getAttribute("href");
       if (!href) return;
       var target = href.split("#")[0] || "index.html";
-      if (target === here || (here === "" && target === "index.html")) a.classList.add("active");
+      if (!markedActive && (target === here || (here === "" && target === "index.html"))) {
+        a.classList.add("active");
+        markedActive = true;
+      }
     });
     document.querySelectorAll("[data-year]").forEach(function (el) {
       el.textContent = new Date().getFullYear();
+    });
+    document.querySelectorAll('a[href="https://github.com"]').forEach(function (link) {
+      link.href = "https://github.com/robalx/czwarta.eu";
     });
   })();
 
@@ -143,6 +150,19 @@
 
   /* --------------------------------------------------------------- search */
   var SEARCH = [
+    { t: "Linux, GNOME i zdalny dostęp", p: "linux-gnome.html", k: "linux gnome wayland rdp vnc rozszerzenie shell" },
+    { t: "Kolektory i archiwizacja danych", p: "data-storage.html", k: "kolektor metryka log backup retencja archiwum" },
+    { t: "Panele HTTP i wizualizacja danych", p: "panels-http.html", k: "panel http dashboard status wykres dane json" },
+    { t: "Panel pogodowy", p: "panels-http.html#pogoda", k: "pogoda meteorologia dane panel HTTP" },
+    { t: "Monitoring promieniowania", p: "panels-http.html#promieniowanie", k: "radiacja detektor pomiar panel danych" },
+    { t: "Wizualizacja jednostek AIS", p: "panels-http.html#ais", k: "AIS statki jednostki morskie ruch" },
+    { t: "Panel ruchu lotniczego", p: "panels-http.html#ruch-lotniczy", k: "samoloty lotnictwo ruch lotniczy" },
+    { t: "Zestawienie jednostek i statków powietrznych", p: "panels-http.html#zestawienie", k: "tabela AIS statki samoloty dane" },
+    { t: "Agregacja danych meteorologicznych lotnictwa", p: "panels-http.html#agregacja-meteo", k: "METAR SPECI TAF SIGMET AIRMET AIREP PIREP meteorologia lotniskowa dane przestrzenne" },
+    { t: "Protokoły, API i integracje", p: "protocols-api.html", k: "http rest api mqtt integracja webhook kontrakt zdarzenie" },
+    { t: "Automatyzacja i wykorzystanie AI", p: "ai-tools.html", k: "ai sztuczna inteligencja programowanie analiza dokumentacja testy node red" },
+    { t: "Monitoring wizyjny - wcześniejszy projekt", p: "monitoring.html", k: "kamera nvr vms rejestracja obraz" },
+    { t: "Protokoły wideo (archiwum)", p: "protocols.html", k: "monitoring onvif rtsp rtp hls webrtc sip kamera" },
     { t: "ONVIF", p: "protocols.html#onvif", k: "standard kamery ip discover ptz profile" },
     { t: "RTSP / RTP", p: "protocols.html#rtsp", k: "strumien rtsp rtp 554 kamera real time" },
     { t: "RTMP / HLS / WebRTC", p: "protocols.html#browser", k: "przegladarka hls rtmp webrtc latency player" },
@@ -237,28 +257,345 @@
 
   /* ------------------------------------------------------------- scrollspy */
   (function scrollspy() {
-    var toc = document.querySelector("[data-toc]");
-    if (!toc) return;
-    var links = Array.prototype.slice.call(toc.querySelectorAll("a"));
-    var byId = {};
-    links.forEach(function (l) {
-      var id = l.getAttribute("href").slice(1);
-      var sec = document.getElementById(id);
-      if (sec) byId[id] = { link: l, sec: sec };
-    });
-    var ids = Object.keys(byId);
-    if (!ids.length) return;
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var id = en.target.id;
-        if (!byId[id]) return;
-        if (en.isIntersecting) {
-          links.forEach(function (l) { l.classList.remove("active"); });
-          byId[id].link.classList.add("active");
-        }
+    var observer = null;
+
+    function initialize() {
+      if (observer) observer.disconnect();
+      var toc = document.querySelector("[data-toc]");
+      if (!toc) return;
+      var links = Array.prototype.slice.call(toc.querySelectorAll("a"));
+      var byId = {};
+      links.forEach(function (l) {
+        var id = l.getAttribute("href").slice(1);
+        var sec = document.getElementById(id);
+        if (sec) byId[id] = { link: l, sec: sec };
       });
-    }, { rootMargin: "-" + (parseInt(getComputedStyle(root).getPropertyValue("--topbar-h")) || 58) + "px 0px -70% 0px", threshold: 0 });
-    ids.forEach(function (id) { obs.observe(byId[id].sec); });
+      var ids = Object.keys(byId);
+      if (!ids.length) return;
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var id = en.target.id;
+          if (!byId[id]) return;
+          if (en.isIntersecting) {
+            links.forEach(function (l) { l.classList.remove("active"); });
+            byId[id].link.classList.add("active");
+          }
+        });
+      }, { rootMargin: "-" + (parseInt(getComputedStyle(root).getPropertyValue("--topbar-h")) || 58) + "px 0px -70% 0px", threshold: 0 });
+      ids.forEach(function (id) { observer.observe(byId[id].sec); });
+    }
+
+    if (document.querySelector("[data-markdown-src]")) {
+      document.addEventListener("markdown-content-ready", initialize);
+    } else {
+      initialize();
+    }
+  })();
+
+  /* ---------------------------------------------------------- shared markdown */
+  (function markdown() {
+    var targets = Array.prototype.slice.call(document.querySelectorAll("[data-markdown-src]"));
+    if (!targets.length) return;
+
+    function appendInline(parent, text) {
+      var pattern = /\\([\\`*_{}\[\]#>+\-.!])|\[([^\]]+)\]\(([^)\s]+)\)(\{target="_blank" rel="noopener"\})?|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*]+)\*|<br\s*\/?>|\{\{muted:([^{}]+)\}\}/g;
+      var offset = 0;
+      var match;
+
+      while ((match = pattern.exec(text))) {
+        if (match.index > offset) parent.appendChild(document.createTextNode(text.slice(offset, match.index)));
+
+        if (match[1]) {
+          parent.appendChild(document.createTextNode(match[1]));
+        } else if (match[2]) {
+          var label = match[2];
+          var href = match[3];
+          try {
+            var url = new URL(href, document.baseURI);
+            if (url.protocol === "http:" || url.protocol === "https:" ||
+                url.protocol === "mailto:" || url.protocol === "tel:") {
+              var link = document.createElement("a");
+              link.setAttribute("href", href);
+              if (match[4]) {
+                link.setAttribute("target", "_blank");
+                link.setAttribute("rel", "noopener");
+              }
+              appendInline(link, label);
+              parent.appendChild(link);
+            } else {
+              parent.appendChild(document.createTextNode(label));
+            }
+          } catch (error) {
+            parent.appendChild(document.createTextNode(label));
+          }
+        } else if (match[5]) {
+          var strong = document.createElement("strong");
+          appendInline(strong, match[5]);
+          parent.appendChild(strong);
+        } else if (match[6]) {
+          var code = document.createElement("code");
+          code.textContent = match[6];
+          parent.appendChild(code);
+        } else if (match[7]) {
+          var emphasis = document.createElement("em");
+          appendInline(emphasis, match[7]);
+          parent.appendChild(emphasis);
+        } else if (match[0].toLowerCase().indexOf("<br") === 0) {
+          parent.appendChild(document.createElement("br"));
+        } else if (match[8]) {
+          var muted = document.createElement("span");
+          muted.className = "muted";
+          muted.style.fontSize = "0.85rem";
+          muted.textContent = match[8];
+          parent.appendChild(muted);
+        }
+
+        offset = pattern.lastIndex;
+      }
+
+      if (offset < text.length) parent.appendChild(document.createTextNode(text.slice(offset)));
+    }
+
+    function slugify(text) {
+      return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    function render(target, source) {
+      var header = target.querySelector("[data-markdown-header]");
+      var bodyContent = target.querySelector("[data-markdown-body]");
+      var dynamicHeader = Boolean(header);
+      if (!bodyContent) throw new Error("Brak kontenera treści Markdown.");
+
+      var staging = target.querySelector("[data-markdown-staging]");
+      var componentNodes = staging ? Array.prototype.slice.call(staging.querySelectorAll("[data-markdown-component]")) : [];
+      var components = Object.create(null);
+      componentNodes.forEach(function (element) {
+        var id = element.getAttribute("data-markdown-component");
+        if (!id || components[id]) throw new Error("Nieprawidłowy lub powielony komponent Markdown.");
+        components[id] = element;
+      });
+
+      var lines = source.replace(/\r\n?/g, "\n").split("\n");
+      var blocks = document.createDocumentFragment();
+      var titleText = "";
+      var leadText = "";
+      var usedComponents = Object.create(null);
+      var index = 0;
+
+      function isBlockStart(line) {
+        return /^(#{1,6})\s+/.test(line) || /^[-*]\s+/.test(line) ||
+          /^\d+\.\s+/.test(line) || /^```/.test(line) ||
+          /^\{\{component:[a-z0-9_-]+\}\}$/.test(line) || /^-{3,}$/.test(line);
+      }
+
+      while (index < lines.length) {
+        var line = lines[index].trim();
+        if (!line) {
+          index += 1;
+          continue;
+        }
+
+        var componentReference = line.match(/^\{\{component:([a-z0-9_-]+)\}\}$/);
+        if (componentReference) {
+          var componentId = componentReference[1];
+          if (!components[componentId] || usedComponents[componentId]) {
+            throw new Error("Nie znaleziono komponentu Markdown: " + componentId + ".");
+          }
+          usedComponents[componentId] = true;
+          var placeholder = document.createElement("span");
+          placeholder.setAttribute("data-markdown-component-ref", componentId);
+          blocks.appendChild(placeholder);
+          index += 1;
+          continue;
+        }
+
+        if (/^-{3,}$/.test(line)) {
+          blocks.appendChild(document.createElement("hr"));
+          index += 1;
+          continue;
+        }
+
+        var heading = line.match(/^(#{1,6})\s+(.+?)(?:\s+\{#([a-z0-9-]+)\})?$/);
+        if (heading) {
+          index += 1;
+          var level = heading[1].length;
+          var headingText = heading[2].trim();
+          if (dynamicHeader && level === 1 && !titleText) {
+            titleText = headingText;
+            continue;
+          }
+          if (dynamicHeader && level === 1) throw new Error("Dokument zawiera więcej niż jeden nagłówek główny.");
+
+          var headingElement = document.createElement("h" + level);
+          headingElement.id = heading[3] || slugify(headingText);
+          appendInline(headingElement, headingText);
+          if (level === 2) {
+            var anchor = document.createElement("a");
+            anchor.className = "anchor";
+            anchor.href = "#" + headingElement.id;
+            anchor.setAttribute("aria-label", "Odnośnik do sekcji");
+            anchor.textContent = "#";
+            headingElement.appendChild(anchor);
+          }
+          blocks.appendChild(headingElement);
+          continue;
+        }
+
+        var fence = line.match(/^```([a-z0-9_-]*)$/i);
+        if (fence) {
+          index += 1;
+          var codeLines = [];
+          while (index < lines.length && lines[index].trim() !== "```") {
+            codeLines.push(lines[index]);
+            index += 1;
+          }
+          if (index >= lines.length) throw new Error("Niezamknięty blok kodu w dokumencie Markdown.");
+          index += 1;
+
+          var codeBlock = document.createElement("div");
+          codeBlock.className = "code-block";
+          if (fence[1]) {
+            var codeHeader = document.createElement("div");
+            codeHeader.className = "code-head";
+            var codeLanguage = document.createElement("span");
+            codeLanguage.className = "code-lang";
+            codeLanguage.textContent = fence[1];
+            codeHeader.appendChild(codeLanguage);
+            codeBlock.appendChild(codeHeader);
+          }
+          var pre = document.createElement("pre");
+          var blockCode = document.createElement("code");
+          blockCode.textContent = codeLines.join("\n");
+          pre.appendChild(blockCode);
+          codeBlock.appendChild(pre);
+          blocks.appendChild(codeBlock);
+          continue;
+        }
+
+        var listMarker = line.match(/^([-*]|\d+\.)\s+(.*)$/);
+        if (listMarker) {
+          var ordered = /^\d/.test(listMarker[1]);
+          var list = document.createElement(ordered ? "ol" : "ul");
+          while (index < lines.length) {
+            var item = lines[index].trim().match(/^([-*]|\d+\.)\s+(.*)$/);
+            if (!item || /^\d/.test(item[1]) !== ordered) break;
+            var listItem = document.createElement("li");
+            appendInline(listItem, item[2]);
+            list.appendChild(listItem);
+            index += 1;
+          }
+          blocks.appendChild(list);
+          continue;
+        }
+
+        var paragraphLines = [];
+        while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index].trim())) {
+          paragraphLines.push(lines[index].trim());
+          index += 1;
+        }
+        var paragraphText = paragraphLines.join(" ");
+        if (dynamicHeader && !titleText) throw new Error("Dokument nie zawiera nagłówka głównego.");
+        if (dynamicHeader && !leadText) {
+          leadText = paragraphText;
+        } else {
+          var paragraph = document.createElement("p");
+          appendInline(paragraph, paragraphText);
+          blocks.appendChild(paragraph);
+        }
+      }
+
+      if (dynamicHeader && (!titleText || !leadText)) throw new Error("Dokument nie zawiera tytułu lub opisu strony.");
+      if (!dynamicHeader && !blocks.childNodes.length) throw new Error("Dokument Markdown nie zawiera treści.");
+
+      var references = blocks.querySelectorAll("[data-markdown-component-ref]");
+      if (references.length !== componentNodes.length) {
+        throw new Error("Nie wszystkie komponenty strony zostały wskazane w Markdown.");
+      }
+      references.forEach(function (reference) {
+        var componentId = reference.getAttribute("data-markdown-component-ref");
+        reference.replaceWith(components[componentId]);
+      });
+      if (staging) staging.remove();
+
+      if (dynamicHeader) {
+        var title = document.createElement("h1");
+        title.className = "page-title";
+        title.textContent = titleText;
+        var lead = document.createElement("p");
+        lead.className = "page-lead";
+        appendInline(lead, leadText);
+        header.querySelectorAll(".page-title, .page-lead").forEach(function (element) { element.remove(); });
+        header.appendChild(title);
+        header.appendChild(lead);
+      }
+      bodyContent.replaceChildren(blocks);
+      bodyContent.setAttribute("aria-busy", "false");
+      document.dispatchEvent(new Event("markdown-content-ready"));
+    }
+
+    function showError(target, error) {
+      var bodyContent = target.querySelector("[data-markdown-body]");
+      var header = target.querySelector("[data-markdown-header]");
+      if (!bodyContent) {
+        console.error("Markdown host requires data-markdown-body.", error);
+        return;
+      }
+
+      if (header && !header.querySelector(".page-title")) {
+        var title = document.createElement("h1");
+        title.className = "page-title";
+        title.textContent = header.getAttribute("data-fallback-title") || "Treść strony";
+        header.appendChild(title);
+      }
+
+      bodyContent.replaceChildren();
+      var message = document.createElement("p");
+      message.setAttribute("role", "alert");
+      message.textContent = "Nie udało się wczytać treści strony. " +
+        (error && error.message ? error.message : "Sprawdź połączenie i spróbuj ponownie.");
+      var retry = document.createElement("button");
+      retry.className = "btn";
+      retry.type = "button";
+      retry.textContent = "Spróbuj ponownie";
+      retry.addEventListener("click", function () { load(target); });
+      bodyContent.appendChild(message);
+      bodyContent.appendChild(retry);
+      bodyContent.setAttribute("aria-busy", "false");
+    }
+
+    function load(target) {
+      var bodyContent = target.querySelector("[data-markdown-body]");
+      if (!bodyContent) {
+        showError(target, new Error("Brak kontenera treści Markdown."));
+        return;
+      }
+
+      bodyContent.setAttribute("aria-busy", "true");
+      var loading = document.createElement("p");
+      loading.setAttribute("role", "status");
+      loading.textContent = "Wczytywanie treści…";
+      bodyContent.replaceChildren(loading);
+
+      var source = target.getAttribute("data-markdown-src");
+      if (!source) {
+        showError(target, new Error("Nie wskazano pliku Markdown."));
+        return;
+      }
+
+      fetch(source)
+        .then(function (response) {
+          if (!response.ok) throw new Error("Serwer zwrócił HTTP " + response.status + ".");
+          return response.text();
+        })
+        .then(function (markdownSource) { render(target, markdownSource); })
+        .catch(function (error) {
+          console.error("Markdown content could not be loaded or rendered.", error);
+          showError(target, error);
+        });
+    }
+
+    targets.forEach(load);
   })();
 
   /* -------------------------------------------------------- diagram clicks */
@@ -353,6 +690,35 @@
     }
     chips.forEach(function (c) { c.addEventListener("click", function () { pick(c.getAttribute("data-reco")); }); });
     pick(chips[0].getAttribute("data-reco"));
+  })();
+
+  /* ------------------------------------------------------ image viewer */
+  (function imageViewer() {
+    var dialog = document.querySelector("[data-image-viewer]");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    var image = dialog.querySelector("[data-image-viewer-image]");
+    var caption = dialog.querySelector("[data-image-viewer-caption]");
+    var closeButton = dialog.querySelector("[data-image-viewer-close]");
+    if (!image || !caption || !closeButton) return;
+
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest("[data-enlarge]");
+      if (!link) return;
+      var thumbnail = link.querySelector("img");
+      var source = link.getAttribute("href");
+      if (!thumbnail || !source) return;
+      e.preventDefault();
+      image.src = source;
+      image.alt = thumbnail.alt;
+      caption.textContent = link.getAttribute("data-caption") || thumbnail.alt;
+      dialog.showModal();
+    });
+    closeButton.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", function () {
+      image.removeAttribute("src");
+      caption.textContent = "";
+    });
   })();
 
   /* ---------------------------------------------------- keyboard shortcuts */

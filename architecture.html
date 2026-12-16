@@ -20,13 +20,13 @@
   <a class="brand" href="./index.html" aria-label="czwarta.eu — strona główna">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
     <span class="brand-domain">czwarta.eu</span>
-    <span class="brand-sub">/ monitoring wizyjny</span>
+    <span class="brand-sub">/ Projekty i eksperymenty techniczne</span>
   </a>
   <span class="spacer"></span>
   <div class="search" data-search>
     <div class="search-field">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" class="search-input" placeholder="Szukaj protokołów, narzędzi…" aria-label="Szukaj" autocomplete="off" spellcheck="false">
+      <input type="text" class="search-input" placeholder="Szukaj bibliotek, systemów NVR/VMS i protokołów…" aria-label="Szukaj" autocomplete="off" spellcheck="false">
       <kbd class="search-kbd">/</kbd>
     </div>
     <div class="search-results" role="listbox" aria-label="Wyniki wyszukiwania"></div>
@@ -41,12 +41,21 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar">
   <nav class="nav-section">
-    <div class="nav-label">Dokumentacja</div>
+    <div class="nav-label">Obszary projektu</div>
+    <a class="nav-link" href="./linux-gnome.html"><span>Linux, GNOME i zdalny dostęp</span></a>
+    <a class="nav-link" href="./data-storage.html"><span>Kolektory i przetwarzanie danych</span></a>
+    <a class="nav-link" href="./panels-http.html"><span>Panele HTTP i wizualizacja</span></a>
+    <a class="nav-link" href="./protocols-api.html"><span>Protokoły, API i integracje</span></a>
+    <a class="nav-link" href="./ai-tools.html"><span>Automatyzacja i AI</span></a>
+    <a class="nav-link" href="./monitoring.html"><span>Monitoring wizyjny</span></a>
+  </nav>
+  <nav class="nav-section">
+    <div class="nav-label">Zachowane materiały</div>
     <a class="nav-link" href="./index.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>Strona główna</span></a>
-    <a class="nav-link" href="./protocols.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><span>Protokoły i standardy</span></a>
+    <a class="nav-link" href="./protocols.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><span>Protokoły wideo (archiwum)</span></a>
     <a class="nav-link" href="./oss.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span>Open-source NVR/VMS</span></a>
     <a class="nav-link" href="./architecture.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></svg></span><span>Architektura DIY</span></a>
-    <a class="nav-link" href="./libraries.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>Biblioteki i narzędzia</span></a>
+    <a class="nav-link" href="./libraries.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>Biblioteki i środowiska programistyczne</span></a>
     <a class="nav-link" href="./integration.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v3a6 6 0 0 1-12 0V8Z"/></svg></span><span>Integracje i ekosystem</span></a>
     <a class="nav-link" href="./resources.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span>Zasoby i dokumentacja</span></a>
   </nav>
@@ -58,33 +67,24 @@
 <div class="sidebar-overlay" data-menu-close aria-hidden="true"></div>
   <div class="main" id="main">
     <div class="main-inner">
-      <div class="content">
-        <div class="page-head">
+      <div class="content" data-markdown-src="assets/txt/architecture.md">
+  <div class="page-head">
           <div class="page-eyebrow">Architektura</div>
           <h1 class="page-title">Architektura typowego systemu DIY</h1>
           <p class="page-lead">Pipeline od kamery przez serwer, NVR i detekcję po powiadomienia i archiwum - z klikalnym diagramem.</p>
           <div class="page-meta"><span><span class="dot"></span> interaktywny diagram</span><span><span>6 węzłów</span></span></div>
         </div>
-<p>Typowy system DIY monitoringu to pipeline: kamery mówią po ONVIF/RTSP, lokalny serwer utrzymuje strumienie, NVR nagrywa i buforuje, warstwa detekcji decyduje co jest zdarzeniem, powiadomienia wypychają informację, a archiwum trzyma nagrania. Kliknij węzeł na diagramie, by zobaczyć szczegóły.</p>
-
-<h2 id="pipeline">Pipeline <a class="anchor" href="#pipeline">#</a></h2>
-<div class="diagram">
+  <div data-markdown-body aria-live="polite" aria-busy="true"></div>
+  <div data-markdown-staging hidden>
+<div class="diagram" data-markdown-component="architecture-1">
   <div class="pipeline">
     <div class="pipe-node" data-node="cameras"><div class="pipe-title"><span class="pipe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Kamery IP</div><div class="pipe-sub">ONVIF · RTSP/RTP · :554</div></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div><div class="pipe-node" data-node="server"><div class="pipe-title"><span class="pipe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>Serwer lokalny</div><div class="pipe-sub">Raspberry Pi · mini PC · VM</div></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div><div class="pipe-node" data-node="nvr"><div class="pipe-title"><span class="pipe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>NVR / VMS</div><div class="pipe-sub">Frigate · ZoneMinder · Shinobi</div></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div><div class="pipe-node" data-node="detection"><div class="pipe-title"><span class="pipe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span>Detekcja zdarzeń</div><div class="pipe-sub">AI · motion · reguły</div></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div><div class="pipe-node" data-node="notify"><div class="pipe-title"><span class="pipe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0 2 0 2 0"/></svg></span>Powiadomienia</div><div class="pipe-sub">MQTT · webhook · push · e-mail</div></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div><div class="pipe-node" data-node="archive"><div class="pipe-title"><span class="pipe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>Archiwum</div><div class="pipe-sub">dysk · NAS · S3-compatible</div></div>
   </div>
   <div class="diagram-detail"><div class="dd-panel" id="cameras" data-panel="cameras"><div class="dd-title">Kamery IP<span class="pill">wejście</span></div><div class="dd-body"><p>Punkty końcowe strumienia. Produkują wideo H.264/H.265 przez RTSP, sterowanie przez ONVIF (PTZ, zdarzenia). Stabilne IP w sieci lokalnej, autoryzacja basic/digest. Liczbę kamer limituje CPU serwera, nie przepustowość - typowy strumień to 2-4 Mbps.</p></div></div><div class="dd-panel" id="server" data-panel="server"><div class="dd-title">Serwer lokalny<span class="pill">host</span></div><div class="dd-body"><p>Host dla NVR i detekcji. Raspberry Pi 4/5 dla 1-3 kamer z Frigate+Coral; mini PC (Intel N100) dla 6-10; VM/serwer dla większych wdrożeń. Docker izoluje usługi i ułatwia backup konfiguracji.</p></div></div><div class="dd-panel" id="nvr" data-panel="nvr"><div class="dd-title">NVR / VMS<span class="pill">rdzeń</span></div><div class="dd-body"><p>Utrzymuje połączenia RTSP, buforuje, nagrywa i wystawia API/podgląd. Frigate dodaje detekcję obiektów, ZoneMinder to klasyczny VMS z pełną historią, Shinobi to lekka opcja w Node.js.</p></div></div><div class="dd-panel" id="detection" data-panel="detection"><div class="dd-title">Detekcja zdarzeń<span class="pill">logika</span></div><div class="dd-body"><p>Tu decydujesz, co jest zdarzeniem. AI (Frigate+Coral, YOLO) lokalizuje obiekty; motion detection (Motion, OpenCV background subtractor) łapie ruch; reguły (Node-RED, automacje HA) łączą sygnały z logiką czasową.</p></div></div><div class="dd-panel" id="notify" data-panel="notify"><div class="dd-title">Powiadomienia<span class="pill">kanał</span></div><div class="dd-body"><p>Wypychanie asynchroniczne - detekcja nie czeka na doręczenie. MQTT do HA/Node-RED, webhook do własnego API, NTFY/Pushover/Telegram do telefonu, e-mail jako fallback.</p></div></div><div class="dd-panel" id="archive" data-panel="archive"><div class="dd-title">Archiwum<span class="pill">retencja</span></div><div class="dd-body"><p>Przechowalnia nagrań. Lokalny dysk (szybkie, tanie), NAS (współdzielone, snapshoty), S3-compatible (MinIO, Backblaze) dla off-site i retencji. Segmentacja plików chroni dane przed restartem.</p></div></div></div>
 </div>
-
-<h2 id="warianty">Warianty i kompromisy <a class="anchor" href="#warianty">#</a></h2>
-<p>Ten sam pipeline da się ułożyć na kilka sposobów, zależnie od skali i wymagań:</p>
-<ul>
-  <li><strong>Edge vs central</strong> - detekcja na kamerze (edge analytics) odciąża serwer, ale ogranicza Cię do modeli producenta. Detekcja centralna (Frigate/YOLO na serwerze) daje swobodę modeli i retencji.</li>
-  <li><strong>Storage tiers</strong> - gorący dysk NVMe dla ostatnich 7 dni, NAS dla 30 dni, S3-compatible (MinIO) dla archiwum poza lokalem. Retencja wg polityki, nie pojemności.</li>
-  <li><strong>HA/DR</strong> - dla istotnych wdrożeń: drugi serwer z repliką nagrań (rsync/restic), backup konfiguracji w gicie, monitoring metryk (Prometheus + Grafana).</li>
-</ul>
-<div class="callout callout-note"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span><div class="callout-body"><div class="callout-title">Kluczowa decyzja</div><p>Najważniejszy wybór architektoniczny to <strong>gdzie detekcja</strong>: na kamerze, na serwerze CPU, czy na akceleratorze AI. Reszta pipeline'u jest wtedy raczej oczywista.</p></div></div>
-
-      </div>
+<div class="callout callout-note" data-markdown-component="architecture-2"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span><div class="callout-body"><div class="callout-title">Kluczowa decyzja</div><p>Najważniejszy wybór architektoniczny to <strong>gdzie detekcja</strong>: na kamerze, na serwerze CPU, czy na akceleratorze AI. Reszta pipeline'u jest wtedy raczej oczywista.</p></div></div>
+  </div>
+</div>
 <aside class="toc" data-toc aria-label="Spis treści">
   <div class="toc-label">Na tej stronie</div>
   <ul>

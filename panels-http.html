@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Panele HTTP i wizualizacja danych - czwarta.eu</title><meta name="description" content="Panel pogodowy, monitoring promieniowania, mapy AIS i ruchu lotniczego, zestawienia tabelaryczne oraz koncepcja agregacji danych meteorologicznych lotnictwa."><link rel="stylesheet" href="./assets/style.css"></head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="topbar"><button class="icon-btn menu-btn" data-menu-open aria-label="Otwórz menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="brand" href="./index.html"><span class="brand-domain">czwarta.eu</span><span class="brand-sub">/ Projekty i eksperymenty techniczne</span></a><span class="spacer"></span><div class="search" data-search><div class="search-field"><input type="text" class="search-input" placeholder="Szukaj projektów i materiałów…" aria-label="Szukaj"><kbd class="search-kbd">/</kbd></div><div class="search-results" role="listbox"></div></div><div class="topbar-actions"><button class="icon-btn" data-theme-toggle aria-label="Przełącz motyw"><span class="moon">◐</span><span class="sun">☀</span></button></div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav class="nav-section"><div class="nav-label">Obszary projektu</div>
+<a class="nav-link" href="./index.html"><span>Strona główna</span></a><a class="nav-link" href="./linux-gnome.html"><span>Linux, GNOME i zdalny dostęp</span></a><a class="nav-link" href="./data-storage.html"><span>Kolektory i przetwarzanie danych</span></a><a class="nav-link active" href="./panels-http.html"><span>Panele HTTP i wizualizacja</span></a><a class="nav-link" href="./protocols-api.html"><span>Protokoły, API i integracje</span></a><a class="nav-link" href="./ai-tools.html"><span>Automatyzacja i AI</span></a><a class="nav-link" href="./monitoring.html"><span>Monitoring wizyjny</span></a></nav><div class="sidebar-foot">Polski projekt edukacyjny<br>Niezależny i niekomercyjny</div></aside>
+<div class="sidebar-overlay" data-menu-close></div>
+<main class="main" id="main"><div class="main-inner"><div class="content" data-markdown-src="assets/txt/panels-http.md">
+  <div class="page-head"><div class="page-eyebrow">Obszar 3</div><h1 class="page-title">Panele informacyjne HTTP i wizualizacja danych</h1><p class="page-lead">Zbiór obejmuje panel pogodowy, monitoring promieniowania, mapy AIS i ruchu lotniczego oraz zestawienia tabelaryczne. Agregacja danych meteorologicznych lotnictwa jest koncepcją projektu.</p></div>
+  <div data-markdown-body aria-live="polite" aria-busy="true"></div>
+  <div data-markdown-staging hidden>
+<div class="feature-grid panel-projects" data-markdown-component="panels-http-1">
+  <article class="feature">
+    <figure class="panel-realization">
+      <figcaption><h3 id="pogoda">Panel pogodowy</h3><p>Dwa widoki panelu prezentującego warunki meteorologiczne w różnych lokalizacjach.</p><p><a href="#galeria-pogoda">Zrzuty ekranu (2)</a></p></figcaption>
+    </figure>
+  </article>
+  <article class="feature">
+    <figure class="panel-realization">
+      <figcaption><h3 id="promieniowanie">System monitoringu promieniowania</h3><p>Widoki mapy stacji, danych pomiarowych i historii odczytów.</p><p><a href="#galeria-promieniowanie">Zrzuty ekranu (3)</a></p></figcaption>
+    </figure>
+  </article>
+  <article class="feature">
+    <figure class="panel-realization">
+      <figcaption><h3 id="ais">Mapa jednostek morskich AIS</h3><p>Mapa pozycji jednostek z legendą prędkości i danymi wybranych statków.</p><p><a href="#galeria-ais">Zrzuty ekranu (4)</a></p></figcaption>
+    </figure>
+  </article>
+  <article class="feature">
+    <figure class="panel-realization">
+      <figcaption><h3 id="ruch-lotniczy">Mapa ruchu lotniczego</h3><p>Widoki mapy z pozycjami statków powietrznych i informacjami o lotach.</p><p><a href="#galeria-lotnicza">Zrzuty ekranu (3)</a></p></figcaption>
+    </figure>
+  </article>
+  <article class="feature">
+    <figure class="panel-realization">
+      <figcaption><h3 id="zestawienie">Zestawienie tabelaryczne</h3><p>Tabele rekordów statków powietrznych i jednostek morskich. Galeria obejmuje również pliki <code>aircraft-40.jpg</code> i <code>aircraft-50.jpg</code>, które przedstawiają widoki tabelaryczne.</p><p><a href="#galeria-tabele">Zrzuty ekranu (4)</a></p></figcaption>
+    </figure>
+  </article>
+  <article class="feature">
+    <figure class="panel-realization">
+      <div class="panel-screenshot-slot" role="note">Koncepcja projektu — dokumentacja i zrzuty zostaną dodane po realizacji.</div>
+      <figcaption><h3 id="agregacja-meteo">Agregacja danych meteorologicznych lotnictwa</h3><p>To koncepcja projektu, a nie działający system. Zakłada integrację i analizę obserwacji METAR/SPECI, prognoz TAF, ostrzeżeń SIGMET/AIRMET, raportów AIREP/PIREP oraz przestrzennych danych meteorologicznych. Celem jest zestawianie źródeł i prezentacja danych w ujednoliconym środowisku.</p></figcaption>
+    </figure>
+  </article>
+</div>
+<section class="panel-gallery-section" id="galeria-pogoda" aria-labelledby="gallery-weather-title" data-markdown-component="panels-http-2">
+  <h2 id="gallery-weather-title">Panel pogodowy <a class="anchor" href="#galeria-pogoda">#</a></h2>
+  <div class="panel-gallery">
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/weather-10.jpg" data-enlarge data-caption="Panel pogodowy — warunki meteorologiczne dla Gdańska."><img src="./assets/screenshots/weather-10.jpg" width="1600" height="2560" alt="Panel pogodowy dla Gdańska z bieżącymi warunkami i prognozą" loading="lazy" decoding="async"></a>
+      <figcaption>Warunki meteorologiczne i prognoza dla Gdańska.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/weather-20.jpg" data-enlarge data-caption="Panel pogodowy — warunki meteorologiczne dla Reunion."><img src="./assets/screenshots/weather-20.jpg" width="1600" height="2560" alt="Panel pogodowy dla Reunion z bieżącymi warunkami i prognozą" loading="lazy" decoding="async"></a>
+      <figcaption>Warunki meteorologiczne i prognoza dla Reunion.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="panel-gallery-section" id="galeria-promieniowanie" aria-labelledby="gallery-radiation-title" data-markdown-component="panels-http-3">
+  <h2 id="gallery-radiation-title">Monitoring promieniowania <a class="anchor" href="#galeria-promieniowanie">#</a></h2>
+  <div class="panel-gallery">
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/radiation-10.jpg" data-enlarge data-caption="Monitoring promieniowania — podsumowanie pomiarów i mapa stacji."><img src="./assets/screenshots/radiation-10.jpg" width="1600" height="2560" alt="Podsumowanie pomiarów promieniowania i mapa stacji" loading="lazy" decoding="async"></a>
+      <figcaption>Podsumowanie systemu, statystyki odczytów i mapa stacji.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/radiation-20.jpg" data-enlarge data-caption="Monitoring promieniowania — szczegóły pomiaru i historia odczytów stacji."><img src="./assets/screenshots/radiation-20.jpg" width="1600" height="2560" alt="Szczegóły pomiaru i historia odczytów wybranej stacji" loading="lazy" decoding="async"></a>
+      <figcaption>Szczegóły odczytu wybranej stacji i historia pomiarów.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/radiation-30.jpg" data-enlarge data-caption="Monitoring promieniowania — mapa stacji pomiarowych."><img src="./assets/screenshots/radiation-30.jpg" width="1600" height="2560" alt="Mapa stacji monitoringu promieniowania" loading="lazy" decoding="async"></a>
+      <figcaption>Mapa lokalizacji stacji pomiarowych.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="panel-gallery-section" id="galeria-ais" aria-labelledby="gallery-ais-title" data-markdown-component="panels-http-4">
+  <h2 id="gallery-ais-title">Mapa jednostek morskich AIS <a class="anchor" href="#galeria-ais">#</a></h2>
+  <div class="panel-gallery">
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/vessel-10.jpg" data-enlarge data-caption="Mapa AIS — pozycja jednostki i jej dane identyfikacyjne."><img src="./assets/screenshots/vessel-10.jpg" width="1600" height="2560" alt="Mapa AIS z wybraną jednostką i jej danymi" loading="lazy" decoding="async"></a>
+      <figcaption>Pozycja jednostki na mapie i jej dane identyfikacyjne.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/vessel-20.jpg" data-enlarge data-caption="Mapa AIS — pozycja i szczegóły wybranego statku."><img src="./assets/screenshots/vessel-20.jpg" width="1600" height="2560" alt="Mapa AIS z wybranym statkiem i panelem szczegółów" loading="lazy" decoding="async"></a>
+      <figcaption>Mapa AIS z panelem szczegółów wybranego statku.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/vessel-30.jpg" data-enlarge data-caption="Mapa AIS — rozmieszczenie jednostek i legenda prędkości."><img src="./assets/screenshots/vessel-30.jpg" width="1600" height="2560" alt="Rozmieszczenie jednostek na mapie AIS z legendą prędkości" loading="lazy" decoding="async"></a>
+      <figcaption>Rozmieszczenie jednostek i legenda prędkości na mapie.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/vessel-40.jpg" data-enlarge data-caption="Mapa AIS — pozycje jednostek morskich."><img src="./assets/screenshots/vessel-40.jpg" width="1600" height="2560" alt="Mapa AIS z pozycjami jednostek morskich" loading="lazy" decoding="async"></a>
+      <figcaption>Mapa AIS z pozycjami jednostek morskich.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="panel-gallery-section" id="galeria-lotnicza" aria-labelledby="gallery-aircraft-title" data-markdown-component="panels-http-5">
+  <h2 id="gallery-aircraft-title">Mapa ruchu lotniczego <a class="anchor" href="#galeria-lotnicza">#</a></h2>
+  <div class="panel-gallery">
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/aircraft-10.jpg" data-enlarge data-caption="Mapa ruchu lotniczego — pozycja statku powietrznego."><img src="./assets/screenshots/aircraft-10.jpg" width="1600" height="2560" alt="Mapa ruchu lotniczego z pozycją statku powietrznego" loading="lazy" decoding="async"></a>
+      <figcaption>Pozycja statku powietrznego na mapie.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/aircraft-20.jpg" data-enlarge data-caption="Mapa ruchu lotniczego — pozycje kilku statków powietrznych."><img src="./assets/screenshots/aircraft-20.jpg" width="1600" height="2560" alt="Mapa z pozycjami kilku statków powietrznych" loading="lazy" decoding="async"></a>
+      <figcaption>Mapa z pozycjami i etykietami statków powietrznych.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/aircraft-30.jpg" data-enlarge data-caption="Mapa ruchu lotniczego — widok pozycji i informacji o lotach."><img src="./assets/screenshots/aircraft-30.jpg" width="1600" height="2560" alt="Mapa lotnicza z pozycjami i informacjami o lotach" loading="lazy" decoding="async"></a>
+      <figcaption>Pozycje statków powietrznych i informacje o lotach.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="panel-gallery-section" id="galeria-tabele" aria-labelledby="gallery-tables-title" data-markdown-component="panels-http-6">
+  <h2 id="gallery-tables-title">Zestawienia tabelaryczne <a class="anchor" href="#galeria-tabele">#</a></h2>
+  <p>Zrzuty przypisano według widocznej zawartości. Oprócz plików <code>table-*.jpg</code> ta galeria obejmuje <code>aircraft-40.jpg</code> i <code>aircraft-50.jpg</code>, które przedstawiają tabele danych, a nie mapę.</p>
+  <div class="panel-gallery">
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/aircraft-40.jpg" data-enlarge data-caption="Zestawienie tabelaryczne — dane statków powietrznych i jednostek morskich."><img src="./assets/screenshots/aircraft-40.jpg" width="1600" height="2560" alt="Tabele danych statków powietrznych i jednostek morskich" loading="lazy" decoding="async"></a>
+      <figcaption>Zestawienie statków powietrznych i jednostek morskich.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/aircraft-50.jpg" data-enlarge data-caption="Zestawienie tabelaryczne — dalsze rekordy jednostek morskich."><img src="./assets/screenshots/aircraft-50.jpg" width="1600" height="2560" alt="Dalsze rekordy jednostek morskich w widoku tabelarycznym" loading="lazy" decoding="async"></a>
+      <figcaption>Dalsze rekordy jednostek morskich w widoku tabelarycznym.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/table-10.jpg" data-enlarge data-caption="Zestawienie tabelaryczne — rekordy jednostek morskich."><img src="./assets/screenshots/table-10.jpg" width="1600" height="2560" alt="Rekordy jednostek morskich w tabeli" loading="lazy" decoding="async"></a>
+      <figcaption>Rekordy jednostek morskich w tabeli.</figcaption>
+    </figure>
+    <figure class="panel-shot">
+      <a class="panel-screenshot-link" href="./assets/screenshots/table-20.jpg" data-enlarge data-caption="Zestawienie tabelaryczne — widoki danych statków powietrznych i jednostek morskich."><img src="./assets/screenshots/table-20.jpg" width="1600" height="2560" alt="Tabele danych statków powietrznych i jednostek morskich" loading="lazy" decoding="async"></a>
+      <figcaption>Tabele danych statków powietrznych i jednostek morskich.</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="code-block" data-markdown-component="panels-http-7"><div class="code-head"><span class="code-lang">html</span></div><pre><code>&lt;output id="service-status" aria-live="polite"&gt;Ładowanie…&lt;/output&gt;
+&lt;script&gt;
+const status = document.querySelector("#service-status");
+
+async function refreshStatus() {
+  try {
+    const response = await fetch("/api/status", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    status.textContent = data.state ?? "Brak pola state";
+  } catch (error) {
+    status.textContent = "Status niedostępny";
+    console.error("Nie udało się pobrać statusu:", error);
+  }
+}
+
+refreshStatus();
+setInterval(refreshStatus, 5000);
+&lt;/script&gt;</code></pre></div>
+  </div>
+</div>
+<dialog class="image-viewer" data-image-viewer aria-label="Powiększony zrzut ekranu">
+  <button class="image-viewer-close" type="button" data-image-viewer-close aria-label="Zamknij powiększony zrzut">×</button>
+  <img data-image-viewer-image alt="">
+  <p data-image-viewer-caption></p>
+</dialog>
+<aside class="toc" data-toc><div class="toc-label">Na tej stronie</div><ul><li><a href="#realizacje">Realizacje</a></li><li><a href="#galeria-pogoda">Panel pogodowy</a></li><li><a href="#galeria-promieniowanie">Monitoring promieniowania</a></li><li><a href="#galeria-ais">Mapa AIS</a></li><li><a href="#galeria-lotnicza">Mapa lotnicza</a></li><li><a href="#galeria-tabele">Zestawienia tabelaryczne</a></li><li><a href="#status-http">Status HTTP/JSON</a></li><li><a href="#wizualizacja">Wizualizacja</a></li><li><a href="#dane">Źródła danych</a></li></ul></aside></div></main>
+</div><div data-footer-placeholder aria-busy="true"></div><script src="./assets/app.js"></script>
+</body></html>

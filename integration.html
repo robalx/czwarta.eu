@@ -20,13 +20,13 @@
   <a class="brand" href="./index.html" aria-label="czwarta.eu — strona główna">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
     <span class="brand-domain">czwarta.eu</span>
-    <span class="brand-sub">/ monitoring wizyjny</span>
+    <span class="brand-sub">/ Projekty i eksperymenty techniczne</span>
   </a>
   <span class="spacer"></span>
   <div class="search" data-search>
     <div class="search-field">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" class="search-input" placeholder="Szukaj protokołów, narzędzi…" aria-label="Szukaj" autocomplete="off" spellcheck="false">
+      <input type="text" class="search-input" placeholder="Szukaj bibliotek, systemów NVR/VMS i protokołów…" aria-label="Szukaj" autocomplete="off" spellcheck="false">
       <kbd class="search-kbd">/</kbd>
     </div>
     <div class="search-results" role="listbox" aria-label="Wyniki wyszukiwania"></div>
@@ -41,12 +41,21 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar">
   <nav class="nav-section">
-    <div class="nav-label">Dokumentacja</div>
+    <div class="nav-label">Obszary projektu</div>
+    <a class="nav-link" href="./linux-gnome.html"><span>Linux, GNOME i zdalny dostęp</span></a>
+    <a class="nav-link" href="./data-storage.html"><span>Kolektory i przetwarzanie danych</span></a>
+    <a class="nav-link" href="./panels-http.html"><span>Panele HTTP i wizualizacja</span></a>
+    <a class="nav-link" href="./protocols-api.html"><span>Protokoły, API i integracje</span></a>
+    <a class="nav-link" href="./ai-tools.html"><span>Automatyzacja i AI</span></a>
+    <a class="nav-link" href="./monitoring.html"><span>Monitoring wizyjny</span></a>
+  </nav>
+  <nav class="nav-section">
+    <div class="nav-label">Zachowane materiały</div>
     <a class="nav-link" href="./index.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>Strona główna</span></a>
-    <a class="nav-link" href="./protocols.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><span>Protokoły i standardy</span></a>
+    <a class="nav-link" href="./protocols.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><span>Protokoły wideo (archiwum)</span></a>
     <a class="nav-link" href="./oss.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span>Open-source NVR/VMS</span></a>
     <a class="nav-link" href="./architecture.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></svg></span><span>Architektura DIY</span></a>
-    <a class="nav-link" href="./libraries.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>Biblioteki i narzędzia</span></a>
+    <a class="nav-link" href="./libraries.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>Biblioteki i środowiska programistyczne</span></a>
     <a class="nav-link" href="./integration.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v3a6 6 0 0 1-12 0V8Z"/></svg></span><span>Integracje i ekosystem</span></a>
     <a class="nav-link" href="./resources.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span>Zasoby i dokumentacja</span></a>
   </nav>
@@ -58,38 +67,27 @@
 <div class="sidebar-overlay" data-menu-close aria-hidden="true"></div>
   <div class="main" id="main">
     <div class="main-inner">
-      <div class="content">
-        <div class="page-head">
+      <div class="content" data-markdown-src="assets/txt/integration.md">
+  <div class="page-head">
           <div class="page-eyebrow">Integracje</div>
           <h1 class="page-title">Integracje i ekosystem</h1>
           <p class="page-lead">System monitoringu rzadko działa sam - łączymy go z Home Assistant, Node-RED, MQTT i akceleratorami AI.</p>
           <div class="page-meta"><span><span class="dot"></span> HA · Node-RED · MQTT</span><span><span>+ AI edge</span></span></div>
         </div>
-<p>System monitoringu wizyjnego rzadko działa w izolacji. Deweloperzy łączą go z platformami automatyzacji (<strong>Home Assistant</strong>, <strong>OpenHAB</strong>), wizualnymi edytorami flow (<strong>Node-RED</strong>) oraz własnymi mikroserwisami opartymi na MQTT i REST API. Detekcja oparta na AI może być realizowana lokalnie (akceleratory edge) lub poprzez API.</p>
-
-<h2 id="home-assistant">Home Assistant <a class="anchor" href="#home-assistant">#</a></h2>
-<p><strong>Home Assistant</strong> to wiodąca platforma open-source automatyki domowej. Kamerę RTSP podpinasz jako encję <code>camera</code>, a Frigate integruje się natywnie przez MQTT - tworzy encje kamery, sensorów detekcji (person/car/...) oraz binary sensorów zajętości. Automacje reagują na zdarzenia: „jeśli osoba na bramie po 22:00 - zapal światło i wyślij powiadomienie".</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span></div><pre><code><span class="tok-c"># configuration.yaml - kamera RTSP w HA</span>
+  <div data-markdown-body aria-live="polite" aria-busy="true"></div>
+  <div data-markdown-staging hidden>
+<div class="code-block" data-markdown-component="integration-1"><div class="code-head"><span class="code-lang">yaml</span></div><pre><code><span class="tok-c"># configuration.yaml - kamera RTSP w HA</span>
 <span class="tok-k">camera:</span>
   - <span class="tok-k">platform:</span> <span class="tok-s">generic</span>
     <span class="tok-k">name:</span> <span class="tok-s">Brama</span>
     <span class="tok-k">stream_source:</span> <span class="tok-s">rtsp://user:pass@192.168.1.10:554/stream1</span>
     <span class="tok-k">still_image_url:</span> <span class="tok-s">http://192.168.1.10/snapshot.jpg</span></code></pre></div>
-
-<h2 id="node-red">Node-RED <a class="anchor" href="#node-red">#</a></h2>
-<p><strong>Node-RED</strong> to wizualny edytor flow oparty o Node.js - łączy zdarzenia z logiką bez pisania kodu. Typowy flow monitoringu: wejście MQTT z Frigate (<code>frigate/events</code>) → node funkcji filtrujący obiekty → switch (osoba vs samochód) → wyjścia (powiadomienie Telegram, webhook, zapis do bazy). Świetne do prototypowania logiki reaktywnej, zanim przeniesiesz ją w stały kod.</p>
-
-<h2 id="mqtt">MQTT - krwiobieg IoT <a class="anchor" href="#mqtt">#</a></h2>
-<p><strong>MQTT</strong> to lekki protokół pub/sub, naturalny klej między kamerami, NVR i automatyzacją. Broker (mosquitto, vernemq) pośredniczy w wiadomościach, a tematy strukturują dane. Frigate publikuje zdarzenia detekcji, HA je subskrybuje, Node-RED reaguje.</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">bash</span></div><pre><code><span class="tok-c"># struktura tematów</span>
+<div class="code-block" data-markdown-component="integration-2"><div class="code-head"><span class="code-lang">bash</span></div><pre><code><span class="tok-c"># struktura tematów</span>
 frigate/available            <span class="tok-c"># online/offline</span>
 frigate/<camera>/person      <span class="tok-c"># snapshot + bounding box</span>
 frigate/<camera>/recordings  <span class="tok-c"># start/stop nagrywania</span>
 homeassistant/camera/brama/config  <span class="tok-c"># autodiscovery HA</span></code></pre></div>
-
-<h2 id="ai">Akceleratory AI <a class="anchor" href="#ai">#</a></h2>
-<p>Detekcja AI bywa realizowana lokalnie (edge) lub poprzez API. Wybór zależy od opóźnień, prywatności i budżetu. Lokalna inferencja na akceleratorze utrzymuje dane w Twojej sieci - kluczowe dla prywatności. API (rozpoznawanie twarzy, OCR tablic) jest wygodne, ale wysyła klatki poza dom.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" data-markdown-component="integration-3"><table>
 <thead><tr><th>Urządzenie</th><th>Framework</th><th>Moc</th><th>Przepustowość</th><th>Use-case</th></tr></thead>
 <tbody>
 <tr><td><strong>Google Coral USB/PCIe</strong></td><td>TensorFlow Lite</td><td>2 W</td><td class="t-yes">~100 fps</td><td>Frigate, domowy edge</td></tr>
@@ -97,9 +95,9 @@ homeassistant/camera/brama/config  <span class="tok-c"># autodiscovery HA</span>
 <tr><td><strong>NVIDIA Jetson</strong></td><td>CUDA/TensorRT</td><td>10-30 W</td><td class="t-yes">~120 fps</td><td>YOLO, CUDA pipeline</td></tr>
 <tr><td><strong>CPU (Intel/AMD)</strong></td><td>OpenVINO/ONNX</td><td>-</td><td class="t-mid">~10-20 fps</td><td>prototyp, mała skala</td></tr>
 </tbody></table></div>
-<div class="callout callout-note"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span><div class="callout-body"><div class="callout-title">Prywatność</div><p>Lokalna inferencja (Coral, Jetson) utrzymuje klatki w Twojej sieci - to domyślny wybór dla domowego monitoringu. API chmurowe rezerwuj do rzeczy, których nie da się zrobić na edge (OCR tablic, rozpoznawanie twarzy z dużym słownikiem).</p></div></div>
-
-      </div>
+<div class="callout callout-note" data-markdown-component="integration-4"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span><div class="callout-body"><div class="callout-title">Prywatność</div><p>Lokalna inferencja (Coral, Jetson) utrzymuje klatki w Twojej sieci - to domyślny wybór dla domowego monitoringu. API chmurowe rezerwuj do rzeczy, których nie da się zrobić na edge (OCR tablic, rozpoznawanie twarzy z dużym słownikiem).</p></div></div>
+  </div>
+</div>
 <aside class="toc" data-toc aria-label="Spis treści">
   <div class="toc-label">Na tej stronie</div>
   <ul>

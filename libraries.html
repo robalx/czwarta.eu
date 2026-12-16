@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biblioteki i narzędzia - Python, Node.js, Go, DevOps + builder ffmpeg</title>
-<meta name="description" content="Biblioteki deweloperskie do monitoringu: Python/OpenCV, Node.js, Go, DevOps + interaktywny builder komend ffmpeg.">
+<title>Biblioteki i środowiska programistyczne - Python, Node.js, Go, FFmpeg</title>
+<meta name="description" content="Materiały o Python/OpenCV, Node.js, bibliotekach Go, środowiskach kontenerowych i poleceniach FFmpeg.">
 <meta name="theme-color" content="#5e6ad2">
-<meta property="og:title" content="Biblioteki i narzędzia - Python, Node.js, Go, DevOps + builder ffmpeg">
-<meta property="og:description" content="Biblioteki deweloperskie do monitoringu: Python/OpenCV, Node.js, Go, DevOps + interaktywny builder komend ffmpeg.">
+<meta property="og:title" content="Biblioteki i środowiska programistyczne - Python, Node.js, Go, FFmpeg">
+<meta property="og:description" content="Materiały o Python/OpenCV, Node.js, bibliotekach Go, środowiskach kontenerowych i poleceniach FFmpeg.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <link rel="stylesheet" href="./assets/style.css">
@@ -20,13 +20,13 @@
   <a class="brand" href="./index.html" aria-label="czwarta.eu — strona główna">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
     <span class="brand-domain">czwarta.eu</span>
-    <span class="brand-sub">/ monitoring wizyjny</span>
+    <span class="brand-sub">/ Projekty i eksperymenty techniczne</span>
   </a>
   <span class="spacer"></span>
   <div class="search" data-search>
     <div class="search-field">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" class="search-input" placeholder="Szukaj protokołów, narzędzi…" aria-label="Szukaj" autocomplete="off" spellcheck="false">
+      <input type="text" class="search-input" placeholder="Szukaj bibliotek, systemów NVR/VMS i protokołów…" aria-label="Szukaj" autocomplete="off" spellcheck="false">
       <kbd class="search-kbd">/</kbd>
     </div>
     <div class="search-results" role="listbox" aria-label="Wyniki wyszukiwania"></div>
@@ -41,12 +41,21 @@
 <div class="layout">
 <aside class="sidebar" id="sidebar">
   <nav class="nav-section">
-    <div class="nav-label">Dokumentacja</div>
+    <div class="nav-label">Obszary projektu</div>
+    <a class="nav-link" href="./linux-gnome.html"><span>Linux, GNOME i zdalny dostęp</span></a>
+    <a class="nav-link" href="./data-storage.html"><span>Kolektory i przetwarzanie danych</span></a>
+    <a class="nav-link" href="./panels-http.html"><span>Panele HTTP i wizualizacja</span></a>
+    <a class="nav-link" href="./protocols-api.html"><span>Protokoły, API i integracje</span></a>
+    <a class="nav-link" href="./ai-tools.html"><span>Automatyzacja i AI</span></a>
+    <a class="nav-link" href="./monitoring.html"><span>Monitoring wizyjny</span></a>
+  </nav>
+  <nav class="nav-section">
+    <div class="nav-label">Zachowane materiały</div>
     <a class="nav-link" href="./index.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>Strona główna</span></a>
-    <a class="nav-link" href="./protocols.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><span>Protokoły i standardy</span></a>
+    <a class="nav-link" href="./protocols.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><span>Protokoły wideo (archiwum)</span></a>
     <a class="nav-link" href="./oss.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span>Open-source NVR/VMS</span></a>
     <a class="nav-link" href="./architecture.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></svg></span><span>Architektura DIY</span></a>
-    <a class="nav-link" href="./libraries.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>Biblioteki i narzędzia</span></a>
+    <a class="nav-link" href="./libraries.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>Biblioteki i środowiska programistyczne</span></a>
     <a class="nav-link" href="./integration.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v3a6 6 0 0 1-12 0V8Z"/></svg></span><span>Integracje i ekosystem</span></a>
     <a class="nav-link" href="./resources.html"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span>Zasoby i dokumentacja</span></a>
   </nav>
@@ -58,18 +67,16 @@
 <div class="sidebar-overlay" data-menu-close aria-hidden="true"></div>
   <div class="main" id="main">
     <div class="main-inner">
-      <div class="content">
-        <div class="page-head">
+      <div class="content" data-markdown-src="assets/txt/libraries.md">
+  <div class="page-head">
           <div class="page-eyebrow">Biblioteki</div>
-          <h1 class="page-title">Biblioteki i narzędzia dla programistów</h1>
-          <p class="page-lead">Python, JavaScript/Node, Go, Infra/DevOps - bloki kodu z kopiowaniem oraz interaktywny builder komend ffmpeg.</p>
+          <h1 class="page-title">Biblioteki i środowiska programistyczne</h1>
+          <p class="page-lead">Python/OpenCV, JavaScript/Node.js, Go, środowiska kontenerowe i konfiguracja poleceń FFmpeg.</p>
           <div class="page-meta"><span><span class="dot"></span> 4 stacki</span><span><span>+ builder ffmpeg</span></span></div>
         </div>
-<p>Narzędzia deweloperskie do monitoringu dzielą się na cztery rodziny: przetwarzanie obrazu (Python), strumieniowanie webowe (Node.js), wydajne proxy RTSP (Go) oraz infrastrukturę kontenerową i transkodującą (DevOps). Poniżej konkretne biblioteki i działające snippety - z kopiowaniem.</p>
-
-<h2 id="python">Python <a class="anchor" href="#python">#</a></h2>
-<p>Python to naturalny wybór do analizy obrazu i szybkich narzędzi wewnętrznych. Poniżej minimalny przykład użycia OpenCV do pobrania pojedynczej klatki ze strumienia RTSP - klasyczny punkt startowy każdego skryptu monitoringu.</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span></div><pre><code><span class="tok-k">import</span> cv2
+  <div data-markdown-body aria-live="polite" aria-busy="true"></div>
+  <div data-markdown-staging hidden>
+<div class="code-block" data-markdown-component="libraries-1"><div class="code-head"><span class="code-lang">python</span></div><pre><code><span class="tok-k">import</span> cv2
 
 cap = cv2.VideoCapture(<span class="tok-s">"rtsp://user:pass@192.168.1.10:554/stream1"</span>)
 ret, frame = cap.read()
@@ -79,8 +86,7 @@ ret, frame = cap.read()
     <span class="tok-c"># dalej: analiza przez YOLO, wysłanie do S3, powiadomienie itp.</span>
 
 cap.release()</code></pre></div>
-<p>Ten sam kawałek można owinąć w endpoint FastAPI, by mieć REST-owy snapshot pod adresem <code>/snapshot</code>:</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">python</span></div><pre><code><span class="tok-k">from</span> fastapi <span class="tok-k">import</span> FastAPI
+<div class="code-block" data-markdown-component="libraries-2"><div class="code-head"><span class="code-lang">python</span></div><pre><code><span class="tok-k">from</span> fastapi <span class="tok-k">import</span> FastAPI
 <span class="tok-k">from</span> fastapi.responses <span class="tok-k">import</span> Response
 <span class="tok-k">import</span> cv2
 
@@ -94,19 +100,8 @@ app = FastAPI()
         <span class="tok-k">return</span> Response(status_code=<span class="tok-n">503</span>)
     ok, buf = cv2.imencode(<span class="tok-s">".jpg"</span>, frame)
     <span class="tok-k">return</span> Response(buf.tobytes(), media_type=<span class="tok-s">"image/jpeg"</span>)</code></pre></div>
-<p>Przydatne biblioteki ekosystemu:</p>
-<ul>
-  <li><code>opencv-python</code> - przetwarzanie obrazu i video, capture z RTSP/RTMP</li>
-  <li><code>onvif-zeep</code> - komunikacja ONVIF (discover, PTZ, zdarzenia)</li>
-  <li><code>imutils</code> - ułatwienia i convenience dla OpenCV</li>
-  <li><code>flask</code> / <code>fastapi</code> - wystawienie własnego serwera WWW / API</li>
-  <li><code>ultralytics</code> - YOLOv8 do detekcji obiektów na klatkach</li>
-</ul>
-<div class="callout callout-warn"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span><div class="callout-body"><div class="callout-title">W produkcji</div><p>Dodaj obsługę wyjątków (timeout, reconnect), uruchom w kontenerze Docker i loguj zdarzenia. <code>cv2.VideoCapture</code> potrafi zawiesić się na niedostępnym strumieniu - ustaw <code>os.environ['OPENCV_FFMPEG_CAPTURE_OPTIONS']='rtsp_transport;tcp'</code> i timeout.</p></div></div>
-
-<h2 id="node">JavaScript / Node.js <a class="anchor" href="#node">#</a></h2>
-<p>Node.js świetnie nadaje się do warstwy webowej: re-streaming RTSP do WebSocketów, transkodowanie przez ffmpeg i komunikacja IoT przez MQTT.</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">javascript</span></div><pre><code><span class="tok-k">const</span> Stream = <span class="tok-f">require</span>(<span class="tok-s">"node-rtsp-stream"</span>);
+<div class="callout callout-warn" data-markdown-component="libraries-3"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span><div class="callout-body"><div class="callout-title">W produkcji</div><p>Dodaj obsługę wyjątków (timeout, reconnect), uruchom w kontenerze Docker i loguj zdarzenia. <code>cv2.VideoCapture</code> potrafi zawiesić się na niedostępnym strumieniu - ustaw <code>os.environ['OPENCV_FFMPEG_CAPTURE_OPTIONS']='rtsp_transport;tcp'</code> i timeout.</p></div></div>
+<div class="code-block" data-markdown-component="libraries-4"><div class="code-head"><span class="code-lang">javascript</span></div><pre><code><span class="tok-k">const</span> Stream = <span class="tok-f">require</span>(<span class="tok-s">"node-rtsp-stream"</span>);
 
 <span class="tok-k">const</span> stream = <span class="tok-k">new</span> <span class="tok-f">Stream</span>(
   streamUrl: <span class="tok-s">"rtsp://user:pass@192.168.1.10:554/stream1"</span>,
@@ -116,11 +111,7 @@ app = FastAPI()
     <span class="tok-s">"-r"</span>: <span class="tok-n">30</span>
 );
 <span class="tok-c">// klient webowy:  ws://localhost:9999  ->  canvas/MJPEG</span></code></pre></div>
-<p>Uwaga: powyższy snippet jest skrócony dla czytelności - w kodzie obiekt konfiguracyjny otocz nawiasami klamrowymi. Kluczowe pakiety to <code>node-rtsp-stream</code> (strumień do WebSocket), <code>ffmpeg-static</code> (binarka ffmpeg bez instalacji) oraz <code>mqtt</code> (komunikacja z brokerem IoT).</p>
-
-<h2 id="go">Go <a class="anchor" href="#go">#</a></h2>
-<p>Go to świetny wybór na lekki serwer proxy strumieni - statycznie linkowana binarka, niskie zużycie pamięci, natywna współbieżność. Biblioteka <code>gortsplib</code> implementuje pełnego klienta i serwer RTSP.</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">go</span></div><pre><code><span class="tok-k">package</span> main
+<div class="code-block" data-markdown-component="libraries-5"><div class="code-head"><span class="code-lang">go</span></div><pre><code><span class="tok-k">package</span> main
 
 <span class="tok-k">import</span> (
     <span class="tok-s">"github.com/bluenviron/gortsplib/v4"</span>
@@ -131,17 +122,7 @@ app = FastAPI()
     err := c.Start(<span class="tok-s">"rtsp://192.168.1.10:554/stream1"</span>)
     <span class="tok-k">if</span> err != <span class="tok-k">nil</span>  panic(err) 
     <span class="tok-c">// czytaj ramki H264, re-streamuj, transkoduj...</span></code></pre></div>
-<p>W realnym kodzie pamiętaj o poprawnych nawiasach klamrowych dla bloków funkcji i struct - powyższy listing jest skrócony. <code>gortsplib</code> pozwala budować własne serwery proxy RTSP, transkodować strumienie i mostkować RTSP ↔ WebRTC.</p>
-
-<h2 id="devops">Infra / DevOps <a class="anchor" href="#devops">#</a></h2>
-<p>Warstwa infrastruktury utrzymuje wszystko w ruchu: transkodowanie, konteneryzację, serwer streamingowy i monitoring metryk.</p>
-<ul>
-  <li><code>ffmpeg</code> - transkodowanie, zrzuty klatek, segmentacja HLS</li>
-  <li><code>docker + compose</code> - izolacja usług, reprodukowalne wdrożenia</li>
-  <li><code>nginx + rtmp-module</code> - serwer strumieni RTMP/HLS</li>
-  <li><code>prometheus + grafana</code> - monitoring metryk (fps, dropped frames, latency)</li>
-</ul>
-<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span></div><pre><code><span class="tok-c"># docker-compose.yml - Frigate + Coral</span>
+<div class="code-block" data-markdown-component="libraries-6"><div class="code-head"><span class="code-lang">yaml</span></div><pre><code><span class="tok-c"># docker-compose.yml - Frigate + Coral</span>
 <span class="tok-k">services:</span>
   <span class="tok-k">frigate:</span>
     <span class="tok-k">image:</span> <span class="tok-s">ghcr.io/blakeblackshear/frigate:stable</span>
@@ -151,13 +132,10 @@ app = FastAPI()
       - <span class="tok-s">./recordings:/media/frigate</span>
     <span class="tok-k">ports:</span> [<span class="tok-s">"5000:5000"</span>]
     <span class="tok-k">restart:</span> <span class="tok-s">unless-stopped</span></code></pre></div>
-
-<h2 id="builder">Builder komendy ffmpeg <a class="anchor" href="#builder">#</a></h2>
-<p>Zamiast sklejać komendę z pamięci - zbuduj ją interaktywnie. Wybierz tryb i opcje, a poniżej pojawi się gotowa komenda do skopiowania.</p>
-<div class="widget" data-builder><div class="widget-head"><span class="widget-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span> Builder komendy ffmpeg <span class="widget-tag">generator</span></div><div class="widget-body"><div class="field"><label for="b-url">Adres RTSP kamery</label><input class="input" id="b-url" name="url" value="rtsp://user:pass@192.168.1.10:554/stream1" spellcheck="false"><div class="hint">Zastąp user:pass i IP danymi swojej kamery. Transport TCP dodawany automatycznie.</div></div><div class="field-row"><div class="field"><label for="b-mode">Tryb</label><select class="select" id="b-mode" name="mode"><option value="snapshot">Zrzut klatki (JPG)</option><option value="hls" selected>HLS do przeglądarki</option><option value="mp4">Nagrywanie MP4 (segmenty)</option><option value="png">Klatka PNG (fps=1)</option><option value="webrtc">WebRTC (WHIP)</option></select></div><div class="field" data-field-res><label for="b-res">Rozdzielczość</label><select class="select" id="b-res" name="res"><option value="">oryginalna (-c copy)</option><option value="720">720p</option><option value="1080">1080p</option><option value="480">480p</option></select></div></div><div class="field" data-field-seg><label for="b-seg">Długość segmentu (s)</label><input class="input" id="b-seg" name="seg" type="number" value="4" min="1" max="60"></div><div class="output"><div class="output-head"><span>shell · bash</span><span data-output-copy></span></div><pre data-output></pre></div></div></div>
-<div class="callout callout-info"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span><div class="callout-body"><div class="callout-title">Podpowiedź</div><p>Tryb <strong>HLS</strong> generuje segmenty <code>.m3u8</code> pod webowy podgląd (z <code>hls.js</code>). <strong>MP4 segmenty</strong> sprawdzą się do nagrywania 24/7 (jeden plik co 4 minuty). <strong>WebRTC</strong> używa proxy <code>mediamtx</code> dla latencji poniżej 500 ms.</p></div></div>
-
-      </div>
+<div class="widget" data-builder data-markdown-component="libraries-7"><div class="widget-head"><span class="widget-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span> Builder komendy ffmpeg <span class="widget-tag">generator</span></div><div class="widget-body"><div class="field"><label for="b-url">Adres RTSP kamery</label><input class="input" id="b-url" name="url" value="rtsp://user:pass@192.168.1.10:554/stream1" spellcheck="false"><div class="hint">Zastąp user:pass i IP danymi swojej kamery. Transport TCP dodawany automatycznie.</div></div><div class="field-row"><div class="field"><label for="b-mode">Tryb</label><select class="select" id="b-mode" name="mode"><option value="snapshot">Zrzut klatki (JPG)</option><option value="hls" selected>HLS do przeglądarki</option><option value="mp4">Nagrywanie MP4 (segmenty)</option><option value="png">Klatka PNG (fps=1)</option><option value="webrtc">WebRTC (WHIP)</option></select></div><div class="field" data-field-res><label for="b-res">Rozdzielczość</label><select class="select" id="b-res" name="res"><option value="">oryginalna (-c copy)</option><option value="720">720p</option><option value="1080">1080p</option><option value="480">480p</option></select></div></div><div class="field" data-field-seg><label for="b-seg">Długość segmentu (s)</label><input class="input" id="b-seg" name="seg" type="number" value="4" min="1" max="60"></div><div class="output"><div class="output-head"><span>shell · bash</span><span data-output-copy></span></div><pre data-output></pre></div></div></div>
+<div class="callout callout-info" data-markdown-component="libraries-8"><span class="callout-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span><div class="callout-body"><div class="callout-title">Podpowiedź</div><p>Tryb <strong>HLS</strong> generuje segmenty <code>.m3u8</code> pod webowy podgląd (z <code>hls.js</code>). <strong>MP4 segmenty</strong> sprawdzą się do nagrywania 24/7 (jeden plik co 4 minuty). <strong>WebRTC</strong> używa proxy <code>mediamtx</code> dla latencji poniżej 500 ms.</p></div></div>
+  </div>
+</div>
 <aside class="toc" data-toc aria-label="Spis treści">
   <div class="toc-label">Na tej stronie</div>
   <ul>
