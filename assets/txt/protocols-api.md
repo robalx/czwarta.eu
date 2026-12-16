@@ -1,4 +1,4 @@
-## Od źródła danych do odbiorcy {#przeplyw}
+## {#przeplyw} źródło danych -> odbiorca
 
 Przykładowy przepływ techniczny: kolektor pobiera dane, normalizuje je do wspólnego formatu, przekazuje przez HTTP lub MQTT, a odbiorca zapisuje je albo prezentuje na panelu\. Granice między etapami ułatwiają testowanie i wymianę pojedynczego komponentu\.
 
