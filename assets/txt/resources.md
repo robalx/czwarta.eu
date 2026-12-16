@@ -13,14 +13,20 @@ Podstawą dokumentacji są specyfikacje i repozytoria źródłowe\. Poniższe ze
 - [Home Assistant ↗](https://www.home-assistant.io/){target="_blank" rel="noopener"}<br>{{muted:Platforma automatyzacji domowej z integracją kamer.}}
 - [Node-RED ↗](https://nodered.org/){target="_blank" rel="noopener"}<br>{{muted:Wizualny edytor flow do łączenia zdarzeń i logiki.}}
 
-## Deploy na GitHub Pages {#deploy}
+## Publikacja na GitHub Pages {#deploy}
 
-Ta witryna jest w pełni statyczna \- żadnego backendu ani build\-stepu\. Hosting na GitHub Pages sprowadza się do wgrania plików i kliknięcia „Save"\.
+Witryna jest publikowana z istniejącego repozytorium GitHub, z gałęzi `main` i katalogu głównego. Plik `CNAME` wskazuje domenę `czwarta.eu`, a `.nojekyll` wyłącza przetwarzanie Jekyll. Projekt nie wymaga procesu budowania.
 
-1. **Wrzuć pliki** do repozytorium (gałąź `main`, katalog root lub `/docs`)\.
-1. **Settings → Pages** → Source: *Deploy from a branch* → wybierz gałąź i katalog\.
-1. Plik `.nojekyll` (zawarty w paczce) wyłącza filtrowanie Jekyll \- katalog `assets/` serwuje się poprawnie\.
-1. **Custom domain**: w polu Custom domain wpisz `czwarta.eu`\. Dla apex dodaj rekordy A wskazujące IP GitHub Pages (`185.199.108-111.153`); dla subdomeny \- CNAME na `USER.github.io`\. Włącz „Enforce HTTPS"\.
-1. **Podgląd lokalny**: `python3 -m http.server 8000` w folderze witryny, potem otwórz `http://localhost:8000`\.
+Treści podstron są przechowywane w plikach Markdown w katalogu &#8243;assets/txt/&#8243; i osadzane za pomocą wspólnego renderera JavaScript zdefiniowanego w &#8243;assets/app.js&#8243;. Struktura stron jest zapisana w HTML, a ich prezentacja w CSS.
+
+Aby uruchomić lokalny podgląd, wykonaj w katalogu głównym witryny:
+
+```bash
+python3 -m http.server 8000
+```
+
+Następnie otwórz `http://localhost:8000`.
+
+Więcej informacji zawiera [oficjalna dokumentacja GitHub Pages](https://docs.github.com/en/pages).
 
 {{component:resources-1}}
